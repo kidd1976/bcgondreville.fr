@@ -69,8 +69,53 @@
     </div>
 
     <div class="encart" style="margin-top:14px">
-      <strong>Cookies et services tiers.</strong> Le site ne dépose aucun cookie publicitaire ou de suivi. Des services tiers sont utilisés pour l'affichage : Google Fonts (polices de caractères) et Score'n'co (calendrier et résultats des matchs, via un widget chargé depuis widgets.scorenco.com). Ces services peuvent collecter des données techniques (adresse IP) régies par leurs propres politiques de confidentialité.
+      <strong>Cookies et services tiers.</strong> Le site ne dépose aucun cookie publicitaire ou de suivi. Des services tiers sont utilisés pour l'affichage : Google Fonts (polices de caractères), Score'n'co (calendrier et résultats des matchs, via un widget chargé depuis widgets.scorenco.com) et Behold (affichage de nos publications Instagram). Ces services peuvent collecter des données techniques (adresse IP) régies par leurs propres politiques de confidentialité.
     </div>
+
+    <div class="encart" style="margin-top:14px">
+      <strong>Mesure d'audience.</strong> Nous comptons les visites de ce site avec GoatCounter, afin de savoir quelles pages sont consultées et d'améliorer le site. Cette mesure <strong>ne dépose aucun cookie</strong>, n'utilise aucun identifiant permettant de vous reconnaître d'une visite à l'autre, et ne conserve pas votre adresse IP. Les statistiques produites sont anonymes et ne servent qu'au club : elles ne sont ni croisées avec d'autres données, ni utilisées à des fins publicitaires, ni transmises à qui que ce soit.
+      <br><br>
+      <strong>Vous opposer à la mesure d'audience.</strong> Vous pouvez demander à ne pas être compté. Votre choix est enregistré dans votre navigateur, sur cet appareil uniquement, et reste valable tant que vous n'effacez pas vos données de navigation.
+      <br><br>
+      <button type="button" id="gc-refus" class="btn btn--ligne" style="padding:10px 18px;font-size:14px">Ne pas être compté sur ce site</button>
+      <span id="gc-etat" style="margin-left:10px;font-weight:700"></span>
+    </div>
+
+    <script>
+    /* Droit d'opposition a la mesure d'audience.
+       GoatCounter lit la cle « skipgc » du stockage local : quand elle
+       vaut « t », son script ne compte pas la visite. On se contente
+       donc de poser ou de retirer cette cle, et on dit a la personne
+       ou elle en est. Aucun compte, aucun envoi : tout reste dans le
+       navigateur de la personne. */
+    (function () {
+      var b = document.getElementById('gc-refus');
+      var e = document.getElementById('gc-etat');
+      if (!b || !e) return;
+
+      function lire() {
+        try { return localStorage.getItem('skipgc') === 't'; }
+        catch (err) { return false; }   /* navigation privee, stockage bloque */
+      }
+      function afficher() {
+        var refus = lire();
+        b.textContent = refus ? 'Me compter à nouveau' : 'Ne pas être compté sur ce site';
+        e.textContent = refus ? 'Vous n\'êtes pas compté.' : '';
+        e.style.color = refus ? 'var(--vert-vif, #1a7f4b)' : '';
+      }
+      b.addEventListener('click', function () {
+        try {
+          if (lire()) { localStorage.removeItem('skipgc'); }
+          else { localStorage.setItem('skipgc', 't'); }
+        } catch (err) {
+          e.textContent = "Votre navigateur empêche l'enregistrement de ce choix.";
+          return;
+        }
+        afficher();
+      });
+      afficher();
+    })();
+    </script>
 
     <div class="encart" style="margin-top:14px">
       <strong>Droit applicable.</strong> Le présent site est soumis au droit français. Les présentes mentions peuvent être modifiées à tout moment pour tenir compte de l'évolution du site ou de la réglementation.
@@ -127,5 +172,10 @@
 </footer>
 <script src="../assets/js/config.js?v=20260926"></script>
 <script src="../assets/js/site.js?v=20260926"></script>
+<!-- Mesure d'audience GoatCounter : sans cookie, sans identifiant
+     persistant, et respectant le refus pose par la politique de
+     confidentialite (cle skipgc du stockage local). -->
+<script data-goatcounter="https://bcgondreville.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partenaires — Basket Club de Gondreville</title>
+<meta name="description" content="Soutenez le Basket Club de Gondreville : sponsoring, mécénat ou taxe d'apprentissage. Plusieurs formules selon la visibilité recherchée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="../assets/img/logo-bcg.jpg">
+<style>
+/* Les encarts des partenaires. Ils doivent se lire d'un coup d'œil
+   sans voler la vedette au contenu : une tuile sobre, un logo quand
+   il y en a un, et rien de clignotant. */
+/* Les colonnes sont plafonnees : un encart seul qui s'etire sur
+   toute la largeur ressemble a une banniere publicitaire, ce qui
+   n'est pas l'effet recherche sur la page des partenaires. */
+.encarts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,300px));
+  gap:14px;margin-top:18px;justify-content:start}
+/* LA COULEUR DU TEXTE EST IMPOSEE, PAS HERITEE.
+   La tuile est vert foncé ; autour, la page est claire et le texte
+   est sombre. Un color:inherit donnait du texte sombre sur fond
+   sombre — lisible nulle part, et invisible à la relecture du code. */
+.encart-part{display:flex;flex-direction:column;gap:8px;text-decoration:none;
+  color:#e8f2ec;background:#0d4530;border-radius:14px;padding:16px 18px;
+  border:1px solid rgba(255,255,255,.1);transition:transform .15s ease,border-color .15s ease}
+.encart-part:hover{transform:translateY(-2px);border-color:#e8b923}
+.encart-part img{max-width:100%;max-height:52px;object-fit:contain;align-self:flex-start;
+  background:#fff;border-radius:8px;padding:6px}
+.encart-part__titre{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:19px;
+  letter-spacing:.3px;color:#e8b923}
+.encart-part__msg{font-size:13.5px;line-height:1.5;color:#d4e6db}
+.partenaire__logo{max-width:100%;max-height:44px;object-fit:contain;background:#fff;
+  border-radius:6px;padding:5px;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="entete__inner">
+    <a href="../index.html" class="marque">
+      <img src="../assets/img/logo-bcg.jpg" alt="Logo Basket Club de Gondreville">
+      <div>
+        <div class="marque__nom">BASKET CLUB</div>
+        <div class="marque__sous">GONDREVILLE · 54840</div>
+      </div>
+    </a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="../index.html">Accueil</a>
+      <a href="club.html">Le club</a>
+      <a href="equipes.html">Équipes</a>
+      <a href="agenda.html">Agenda</a>
+      <a href="partenaires.html" aria-current="page">Partenaires</a>
+      <a href="contact.html">Contact</a>
+      <a href="inscription.html" class="btn-membre">S'inscrire</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:48px 0 56px">
+  <div class="conteneur">
+    <div class="hero__eyebrow">Sponsoring · Mécénat · Taxe d'apprentissage</div>
+    <h1 style="font-size:clamp(30px,6vw,48px)">Soutenir le club,<span>c'est soutenir 130 jeunes</span></h1>
+    <p>Votre entreprise gagne en visibilité locale. Le club gagne les moyens de former, d'équiper et d'accompagner ses licenciés.</p>
+  </div>
+</section>
+
+<!-- ═══ ZONE DYNAMIQUE ═══
+     La liste vient du module Gestion des partenariats : un partenaire
+     y apparaît dès qu'il a un contrat sur la saison en cours, et en
+     disparaît quand le contrat se termine. Plus personne n'a à penser
+     à retirer un logo d'une page HTML. -->
+<section class="section">
+  <div class="conteneur section__centre">
+    <h2 class="section__titre">Ils nous soutiennent</h2>
+    <p class="section__intro">Merci à celles et ceux qui rendent la saison possible.</p>
+    <div id="zone-partenaires-live" class="grille grille--4">
+      <div class="chargement">Chargement des partenaires…</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="section-encarts" hidden>
+  <div class="conteneur">
+    <h2 class="section__titre">À découvrir près de chez vous</h2>
+    <p class="section__intro">Des entreprises du secteur qui soutiennent le club toute l'année.</p>
+    <div class="encarts" id="zone-encarts"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <h2 class="section__titre">Trois façons de nous soutenir</h2>
+    <p class="section__intro">Chaque mécanisme a ses avantages fiscaux. Nous vous aidons à choisir celui qui correspond à votre situation.</p>
+
+    <div class="grille grille--3">
+      <article class="brique">
+        <h3>Sponsoring</h3>
+        <p>Votre logo sur les maillots, le mur partenaires de la salle et le site. En contrepartie d'une visibilité, la dépense est déductible en charge d'exploitation.</p>
+        <p style="margin-top:14px;color:var(--txt-2);font-size:13px">Plusieurs formules existent, selon la visibilité recherchée.</p>
+      </article>
+
+      <article class="brique">
+        <h3>Mécénat</h3>
+        <p>Un don sans contrepartie commerciale, ouvrant droit à une réduction d'impôt de 60 % pour les entreprises et 66 % pour les particuliers, dans les limites légales.</p>
+        <p style="margin-top:14px;color:var(--txt-2);font-size:13px">Reçu fiscal délivré par le club.</p>
+      </article>
+
+      <article class="brique">
+        <h3>Taxe d'apprentissage</h3>
+        <p>Le « solde » de 13 % de votre taxe peut être fléché vers le club via la plateforme SOLTéA. Aucun coût supplémentaire pour votre entreprise.</p>
+        <p style="margin-top:14px;color:var(--txt-2);font-size:13px">Sous réserve de l'habilitation préfectorale.</p>
+      </article>
+    </div>
+
+    <div class="encart" style="margin-top:28px">
+      <strong>Une question sur l'éligibilité ?</strong> Les conditions du mécénat et de la taxe d'apprentissage dépendent de votre statut et du nôtre. Écrivez-nous, nous étudions votre situation avec vous.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <h2 class="section__titre">Les formules</h2>
+    <p class="section__intro">Quatre niveaux d'engagement, de la simple visibilité au partenariat maillot. Toutes incluent votre logo sur le site et le mur partenaires de la salle.</p>
+
+    <div class="grille grille--4">
+      <article class="brique">
+        <span class="partenaire__formule">Bronze</span>
+        <h3 style="font-size:20px;margin:10px 0 8px">Visibilité</h3>
+        <p>Logo sur le site et le mur partenaires. Mention lors de l'assemblée générale.</p>
+      </article>
+      <article class="brique">
+        <span class="partenaire__formule">Argent</span>
+        <h3 style="font-size:20px;margin:10px 0 8px">Visibilité +</h3>
+        <p>Bronze, plus un post dédié sur les réseaux sociaux du club.</p>
+      </article>
+      <article class="brique">
+        <span class="partenaire__formule">Or</span>
+        <h3 style="font-size:20px;margin:10px 0 8px">Présence</h3>
+        <p>Argent, plus deux posts par saison et deux invitations au Week-End Club.</p>
+      </article>
+      <article class="brique" style="border:2px solid var(--or)">
+        <span class="partenaire__formule">Premium</span>
+        <h3 style="font-size:20px;margin:10px 0 8px">Maillot</h3>
+        <p>Or, plus votre logo sur les maillots d'une équipe et sur nos supports de communication.</p>
+      </article>
+    </div>
+
+    <div class="encart" style="margin-top:28px">
+      <strong>Combien ça coûte ?</strong> Les montants dépendent de la formule et de la durée d'engagement. Contactez-nous : nous vous envoyons le détail et construisons ensemble ce qui correspond à votre budget.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur" style="max-width:680px">
+    <h2 class="section__titre">Devenir partenaire</h2>
+    <p class="section__intro">Dites-nous qui vous êtes, nous revenons vers vous sous 48 heures.</p>
+
+    <form class="brique" action="https://formsubmit.co/contact@bcgondreville.fr" method="POST">
+      <input type="hidden" name="_subject" value="Nouvelle demande de partenariat — site BCG">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://bcgondreville.fr/pages/merci.html">
+
+      <div class="champ">
+        <label for="p-structure">Nom de la structure</label>
+        <input id="p-structure" name="Structure" type="text" required placeholder="Votre entreprise ou association">
+      </div>
+      <div class="champ">
+        <label for="p-contact">Personne à contacter</label>
+        <input id="p-contact" name="Contact" type="text" required placeholder="Prénom et nom">
+      </div>
+      <div class="champ">
+        <label for="p-email">Adresse e-mail</label>
+        <input id="p-email" name="Email" type="email" required placeholder="vous@exemple.fr">
+      </div>
+      <div class="champ">
+        <label for="p-tel">Téléphone</label>
+        <input id="p-tel" name="Telephone" type="tel" placeholder="06 00 00 00 00">
+      </div>
+      <div class="champ">
+        <label for="p-type">Ce qui vous intéresse</label>
+        <select id="p-type" name="Type de soutien">
+          <option>Sponsoring</option>
+          <option>Mécénat</option>
+          <option>Taxe d'apprentissage</option>
+          <option>Je ne sais pas encore</option>
+        </select>
+      </div>
+      <div class="champ">
+        <label for="p-msg">Votre message</label>
+        <textarea id="p-msg" name="Message" placeholder="Parlez-nous de votre projet ou posez-nous vos questions."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn--or" style="width:100%">Envoyer ma demande</button>
+    </form>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__bas" style="border:none">
+      Basket Club de Gondreville · SIRET 495 057 259 00014 ·
+      <a href="mailto:contact@bcgondreville.fr">contact@bcgondreville.fr</a> ·
+      <a href="https://app.bcgondreville.fr">Espace adhérent</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/site.js"></script>
+<script>
+/* ============================================================
+   Les partenaires, lus dans le module du club.
+
+   LA ZONE A CHANGE DE NOM : « zone-partenaires-live ».
+   site.js remplit « zone-partenaires » depuis les données écrites
+   en dur dans config.js. Les deux se seraient écrasées l'une
+   l'autre, dans un ordre qui dépend du réseau — donc parfois
+   l'ancienne liste, parfois la nouvelle. En renommant, l'ancien
+   chemin ne trouve plus sa zone et s'arrête de lui-même.
+
+   SI L'API NE REPOND PAS, on le dit en une phrase et la page
+   continue. Un bloc d'erreur technique sur une page publique
+   n'apprend rien à personne.
+   ============================================================ */
+(function () {
+  var API = 'https://app.bcgondreville.fr/api/partenaires-public.php';
+  var zone = document.getElementById('zone-partenaires-live');
+  var zoneEncarts = document.getElementById('zone-encarts');
+  var sectionEncarts = document.getElementById('section-encarts');
+  if (!zone) return;
+
+  function texte(s) { return (s === null || s === undefined) ? '' : String(s); }
+
+  function carte(p) {
+    var a = document.createElement(p.web ? 'a' : 'div');
+    a.className = 'brique partenaire';
+    if (p.web) { a.href = p.web; a.target = '_blank'; a.rel = 'noopener'; a.style.textDecoration = 'none'; }
+    if (p.logo) {
+      var img = document.createElement('img');
+      img.className = 'partenaire__logo';
+      img.src = p.logo;
+      img.alt = texte(p.nom);
+      img.loading = 'lazy';
+      a.appendChild(img);
+    }
+    var nom = document.createElement('div');
+    nom.className = 'partenaire__nom';
+    nom.textContent = texte(p.nom);
+    a.appendChild(nom);
+    if (p.categorie) {
+      var t = document.createElement('div');
+      t.className = 'partenaire__type';
+      t.textContent = texte(p.categorie);
+      a.appendChild(t);
+    }
+    return a;
+  }
+
+  function encart(e) {
+    var a = document.createElement('a');
+    a.className = 'encart-part';
+    a.href = texte(e.lien || e.direct);
+    a.target = '_blank';
+    a.rel = 'noopener sponsored';
+    if (e.image) {
+      var img = document.createElement('img');
+      img.src = e.image; img.alt = texte(e.titre); img.loading = 'lazy';
+      a.appendChild(img);
+    }
+    var t = document.createElement('div');
+    t.className = 'encart-part__titre';
+    t.textContent = texte(e.titre);
+    a.appendChild(t);
+    if (e.message) {
+      var m = document.createElement('div');
+      m.className = 'encart-part__msg';
+      m.textContent = texte(e.message);
+      a.appendChild(m);
+    }
+    return a;
+  }
+
+  fetch(API, { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      zone.innerHTML = '';
+      var liste = (d && d.partenaires) || [];
+      if (!liste.length) {
+        var v = document.createElement('div');
+        v.className = 'chargement';
+        v.textContent = 'Les partenaires de la saison seront annoncés prochainement.';
+        zone.appendChild(v);
+      } else {
+        liste.forEach(function (p) { zone.appendChild(carte(p)); });
+      }
+
+      var enc = (d && d.encarts) || [];
+      if (enc.length && zoneEncarts && sectionEncarts) {
+        enc.forEach(function (e) { zoneEncarts.appendChild(encart(e)); });
+        sectionEncarts.hidden = false;
+      }
+    })
+    .catch(function () {
+      zone.innerHTML = '';
+      var v = document.createElement('div');
+      v.className = 'chargement';
+      v.textContent = 'La liste des partenaires est momentanément indisponible.';
+      zone.appendChild(v);
+    });
+})();
+</script>
+</body>
+</html>

@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basket Club de Gondreville — Un club de basket familial et ambitieux</title>
-<meta name="description" content="Club de basket-ball affilié FFBB à Gondreville (54). 120 licenciés dont 80 jeunes, 8 équipes du Baby Basket aux Seniors. Inscriptions ouvertes pour la saison 2026/27.">
+<meta name="description" content="Club de basket-ball affilié FFBB à Gondreville (54). 135 licenciés dont 80 jeunes, 8 équipes du Baby Basket aux Seniors. Résultats et prochains matchs en direct.">
 <link rel="canonical" href="https://bcgondreville.fr/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Basket Club de Gondreville — Un club de basket familial et ambitieux">
-<meta property="og:description" content="Club de basket-ball affilié FFBB à Gondreville (54). 120 licenciés dont 80 jeunes, 8 équipes du Baby Basket aux Seniors. Inscriptions ouvertes pour la saison 2026/27.">
+<meta property="og:description" content="Club de basket-ball affilié FFBB à Gondreville (54). 135 licenciés dont 80 jeunes, 8 équipes du Baby Basket aux Seniors. Résultats et prochains matchs en direct.">
 <meta property="og:url" content="https://bcgondreville.fr/">
 <meta property="og:image" content="https://bcgondreville.fr/assets/img/logo-bcg.jpg">
 <meta property="og:locale" content="fr_FR">
@@ -136,7 +136,7 @@
       <a href="pages/basket-entreprise.html">Basket entreprise <span class="nav-new">nouveau</span></a>
       <a href="pages/boutique.html">Boutique</a>
       <a href="pages/contact.html">Contact</a>
-      <a href="pages/inscription.html" class="btn-membre">S'inscrire</a>
+      <a href="pages/contact.html" class="btn-membre">Nous rejoindre</a>
     </nav>
   </div>
 </header>
@@ -145,9 +145,9 @@
   <div class="conteneur">
     <div class="hero__eyebrow">Affilié FFBB depuis 2005 · Championnat départemental 54</div>
     <h1>Le basket pour tous,<span>ambitieux et familial</span></h1>
-    <p>120 licenciés dont 80 jeunes, 8 équipes, une salle et une même passion. Un club familial où chacun trouve sa place, et ambitieux dans son projet : que vous veniez pour la compétition ou pour le plaisir de jouer, il y a une place pour vous au BCG.</p>
+    <p>135 licenciés dont 80 jeunes, 8 équipes, une salle et une même passion. Un club familial où chacun trouve sa place, et ambitieux dans son projet : que vous veniez pour la compétition ou pour le plaisir de jouer, il y a une place pour vous au BCG.</p>
     <div class="hero__actions">
-      <a href="pages/inscription.html" class="btn btn--or">S'inscrire pour 2026/27</a>
+      <a href="#agenda" class="btn btn--or">Résultats et prochains matchs</a>
       <a href="pages/equipes.html" class="btn btn--ligne">Voir les équipes</a>
     </div>
   </div>
@@ -156,7 +156,7 @@
 <section class="section">
   <div class="conteneur">
     <div class="grille grille--3">
-      <div class="brique chiffre"><div class="chiffre__n">120</div><div class="chiffre__l">Licenciés</div></div>
+      <div class="brique chiffre"><div class="chiffre__n">135</div><div class="chiffre__l">Licenciés</div></div>
       <div class="brique chiffre"><div class="chiffre__n">8</div><div class="chiffre__l">Équipes</div></div>
       <div class="brique chiffre"><div class="chiffre__n">13</div><div class="chiffre__l">Entraîneurs formés</div></div>
       <div class="brique chiffre"><div class="chiffre__n">5</div><div class="chiffre__l">Arbitres formés</div></div>
@@ -174,7 +174,7 @@
       <div class="brique">
         <h3>Jouer</h3>
         <p>Du Baby Basket aux Seniors, en compétition départementale ou en loisir. Un essai gratuit est possible avant de s'engager.</p>
-        <p style="margin-top:14px"><a href="pages/inscription.html" class="btn btn--or" style="padding:10px 18px;font-size:14px">S'inscrire</a></p>
+        <p style="margin-top:14px"><a href="pages/contact.html" class="btn btn--or" style="padding:10px 18px;font-size:14px">Nous écrire</a></p>
       </div>
       <div class="brique">
         <h3>Encadrer</h3>
@@ -190,12 +190,56 @@
   </div>
 </section>
 
-<!-- ═══ ZONE DYNAMIQUE : prochains matchs (Scorenco) ═══ -->
+<!-- ═══ ZONE DYNAMIQUE : prochains matchs (Scorenco) ═══
+     Le 10/12/2026, ce bloc ne faisait qu'annoncer les resultats et
+     renvoyer sur une autre page. Les inscriptions etant closes, c'est
+     lui qui prend la place de l'appel a s'inscrire en haut de page :
+     il affiche donc desormais les rencontres en direct, avec le meme
+     widget et le meme garde-fou que pages/agenda.html.
+     ══════════════════════════════════════════════════════════════ -->
 <section class="section" id="agenda">
-  <div class="conteneur section__centre">
-    <h2 class="section__titre">Résultats et prochains matchs</h2>
-    <p class="section__intro">Suivez les derniers scores et les prochaines rencontres de toutes nos équipes.</p>
-    <p style="margin-top:24px"><a href="pages/agenda.html" class="btn btn--vert">Voir l'agenda et les résultats</a></p>
+  <div class="conteneur">
+    <h2 class="section__titre section__centre">Résultats et prochains matchs</h2>
+    <p class="section__intro section__centre" style="margin-left:auto;margin-right:auto">Les derniers scores et les prochaines rencontres de toutes nos équipes, en direct.</p>
+
+    <div class="scorenco-widget" data-widget-type="events-list" data-widget-id="192744" style="background: #F2F5F9; height: 500px; display: flex; align-items: center; justify-content: center; flex-direction: column;text-transform: uppercase; font-family: sans-serif; font-weight: bolder; gap: 9px; color:#1E457B; border-radius:14px; overflow:hidden">
+      <div class="ldsdr"></div>
+      Score'n'co - Basket Club Gondreville
+    </div>
+    <style>.ldsdr{display:inline-block;width:80px;height:80px}.ldsdr:after{content:" ";display:block;width:64px;height:64px;margin:8px;border-radius:50%;border:6px solid #1E457B;border-color:#1E457B transparent;animation:ldsdr 1.2s linear infinite}@keyframes ldsdr{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}</style>
+    <script async defer src="https://widgets.scorenco.com/host/widgets.js"></script>
+
+    <!-- GARDE-FOU, repris de pages/agenda.html.
+         Le widget pose un bloc gris et un spinner, puis charge
+         widgets.js qui doit les remplacer. Le 6 octobre 2026 ce
+         script renvoyait 503 : personne ne venait arreter le
+         spinner, et le visiteur restait devant un ecran qui
+         tournait indefiniment. Au bout de dix secondes sans
+         widget, on remplace par un message clair et le lien vers
+         la page du club, qui fonctionne de son cote. -->
+    <script>
+    (function () {
+      var ATTENTE = 10000;
+      setTimeout(function () {
+        var zone = document.querySelector('.scorenco-widget');
+        if (!zone) return;
+        if (zone.querySelector('iframe')) return;
+        zone.classList.add('brique');
+        zone.setAttribute('style', 'text-align:center;padding:28px 22px');
+        zone.innerHTML =
+          '<h3 style="margin-bottom:8px">Résultats momentanément indisponibles</h3>' +
+          '<p>Le service Scorenco, qui fournit nos scores et nos classements, ne répond ' +
+          'pas pour le moment. Les résultats restent consultables directement sur sa page.</p>' +
+          '<p style="margin-top:16px">' +
+            '<a href="https://scorenco.com/basket/clubs/basket-club-gondreville-2wkt" ' +
+               'target="_blank" rel="noopener" class="btn btn--or" ' +
+               'style="padding:10px 18px;font-size:14px">Voir les résultats sur Scorenco</a>' +
+          '</p>';
+      }, ATTENTE);
+    })();
+    </script>
+
+    <p class="section__centre" style="margin-top:24px"><a href="pages/agenda.html" class="btn btn--vert">Voir l'agenda complet</a></p>
   </div>
 </section>
 

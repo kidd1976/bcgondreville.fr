@@ -1,0 +1,5 @@
+# Sauvegardes de travail : elles restent en local, jamais dans le depot.
+# Publiees, elles servaient en clair une ancienne version des pages.
+# Git garde deja chaque version precedente : elles font doublon ici.
+*.avant-*
+*.avant

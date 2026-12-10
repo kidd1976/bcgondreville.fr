@@ -153,42 +153,31 @@
   </div>
 </section>
 
-<section class="section">
-  <div class="conteneur">
-    <div class="grille grille--3">
-      <div class="brique chiffre"><div class="chiffre__n">135</div><div class="chiffre__l">Licenciés</div></div>
-      <div class="brique chiffre"><div class="chiffre__n">8</div><div class="chiffre__l">Équipes</div></div>
-      <div class="brique chiffre"><div class="chiffre__n">13</div><div class="chiffre__l">Entraîneurs formés</div></div>
-      <div class="brique chiffre"><div class="chiffre__n">5</div><div class="chiffre__l">Arbitres formés</div></div>
-      <div class="brique chiffre"><div class="chiffre__n">1972</div><div class="chiffre__l">Année de création</div></div>
-      <div class="brique chiffre"><div class="chiffre__n">20</div><div class="chiffre__l">Ans d'affiliation FFBB</div></div>
-    </div>
-  </div>
-</section>
 
+
+<!-- ═══ LE CLUB EN VIDEO ═══════════════════════════════════
+     Le flux Instagram du club, servi par Behold (feed deja
+     configure, le meme que sur pages/evenements.html). Rien a
+     maintenir ici : ce qui est publie sur Instagram apparait.
+     ══════════════════════════════════════════════════════════ -->
 <section class="section">
   <div class="conteneur">
-    <h2 class="section__titre">Rejoindre le club</h2>
-    <p class="section__intro">Trois façons de faire partie de l'aventure, selon ce que vous cherchez.</p>
-    <div class="grille grille--3">
-      <div class="brique">
-        <h3>Jouer</h3>
-        <p>Du Baby Basket aux Seniors, en compétition départementale ou en loisir. Un essai gratuit est possible avant de s'engager.</p>
-        <p style="margin-top:14px"><a href="pages/contact.html" class="btn btn--or" style="padding:10px 18px;font-size:14px">Nous écrire</a></p>
-      </div>
-      <div class="brique">
-        <h3>Encadrer</h3>
-        <p>Coach, arbitre, officiel de table. Le club forme et accompagne. Aucune expérience préalable n'est nécessaire pour commencer.</p>
-        <p style="margin-top:14px"><a href="pages/contact.html" class="btn btn--ligne" style="padding:10px 18px;font-size:14px">Nous écrire</a></p>
-      </div>
-      <div class="brique">
-        <h3>Soutenir</h3>
-        <p>Sponsoring, mécénat ou taxe d'apprentissage. Votre entreprise gagne en visibilité, le club gagne en moyens.</p>
-        <p style="margin-top:14px"><a href="pages/partenaires.html" class="btn btn--ligne" style="padding:10px 18px;font-size:14px">Devenir partenaire</a></p>
-      </div>
-    </div>
+    <h2 class="section__titre section__centre">Le club en vidéo</h2>
+    <p class="section__intro section__centre" style="margin-left:auto;margin-right:auto">Les dernières publications et réels du club, en direct de notre compte Instagram.</p>
+    <behold-widget feed-id="QHCMEQoUST6z1HcByw59"></behold-widget>
+    <p style="text-align:center;margin-top:26px;color:var(--txt-sombre-2)">Ne ratez rien de la vie du club : suivez-nous sur les réseaux.</p>
+    <p style="text-align:center;margin-top:12px">
+      <a href="https://www.instagram.com/basketclubgondreville/" target="_blank" rel="noopener" class="btn btn--or">Suivre sur Instagram</a>
+      <a href="https://www.facebook.com/BasketClubGondreville/" target="_blank" rel="noopener" class="btn btn--vert" style="margin-left:8px">Suivre sur Facebook</a>
+    </p>
   </div>
 </section>
+<script>
+  (() => {
+    const d=document,s=d.createElement("script");s.type="module";
+    s.src="https://w.behold.so/widget.js";d.head.append(s);
+  })();
+</script>
 
 <!-- ═══ ZONE DYNAMIQUE : prochains matchs (Scorenco) ═══
      Le 10/12/2026, ce bloc ne faisait qu'annoncer les resultats et
@@ -243,6 +232,49 @@
   </div>
 </section>
 
+<!-- ═══ NOS RENDEZ-VOUS ════════════════════════════════════
+     ATTENTION : ces cartes sont la COPIE de celles de
+     pages/evenements.html. Une date qui change doit changer AUX
+     DEUX ENDROITS. Le jour ou la liste bouge souvent, il faudra
+     la sortir dans un fichier de donnees lu par les deux pages.
+     ══════════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="conteneur">
+    <h2 class="section__titre">Nos rendez-vous</h2>
+    <p class="section__intro">Certaines dates restent à définir : elles seront précisées au fil de la saison, ici et sur l'agenda.</p>
+    <div class="grille grille--2">
+      <article class="brique evt">
+        <span class="evt__badge">À chaque vacances scolaires</span>
+        <div class="evt__titre">Stages de perfectionnement</div>
+        <p>Une semaine pendant chaque période de vacances scolaires (hors grandes vacances d'été) pour approfondir la technique avec nos cadres formés.</p>
+      </article>
+      <article class="brique evt">
+        <span class="evt__badge">Mai / Juin 2027 · dates à définir</span>
+        <div class="evt__titre">Week-end du club</div>
+        <p>Deux jours pour réunir tout le club autour de jeux et d'un tournoi. Samedi pour les jeunes (goûter), dimanche pour les Seniors &amp; U17 (barbecue).</p>
+      </article>
+      <article class="brique evt">
+        <span class="evt__badge">Mai / Juin 2027 · dates à définir</span>
+        <div class="evt__titre">Tournoi inter-clubs</div>
+        <p>Une journée pour accueillir des clubs voisins et partager le plaisir du jeu, toutes catégories confondues.</p>
+      </article>
+      <article class="brique evt">
+        <span class="evt__badge">Mai / Juin 2027 · dates à définir</span>
+        <div class="evt__titre">Tournoi 3×3</div>
+        <p>Le format 3 contre 3, rapide et convivial, ouvert à tous pour clôturer la saison en beauté.</p>
+      </article>
+      <article class="brique evt">
+        <span class="evt__badge">Fin de saison · dates à définir</span>
+        <div class="evt__titre">Basket en famille</div>
+        <p>Le dernier entraînement de la saison, ouvert aux parents, aux enfants et aux joueurs.</p>
+      </article>
+    </div>
+    <p class="section__centre" style="margin-top:24px"><a href="pages/evenements.html" class="btn btn--ligne">Tous nos événements</a></p>
+  </div>
+</section>
+
+
+
 <!-- ═══ ZONE DYNAMIQUE : partenaires (API BCG Manager) ═══ -->
 <section class="section">
   <div class="conteneur section__centre">
@@ -285,6 +317,43 @@
         <a class="cpart" href="https://pieces-auto-rl.fr/" target="_blank" rel="noopener" title="Pièces Auto RL"><div class="cpart__logo"><img src="https://pieces-auto-rl.fr/wp-content/uploads/2019/04/pieces_auto_rl_logo_paysage_web.png" alt="Pièces Auto RL" loading="lazy"></div><div class="cpart__nom">Pièces Auto RL</div><div class="cpart__ville">Toul (54)</div><div class="cpart__activite">Pièces détachées auto</div></a>
         <a class="cpart" href="https://www.pagesjaunes.fr/pros/53636448" target="_blank" rel="noopener" title="Vathelot SARL"><div class="cpart__logo"><span class="fb">Vathelot SARL</span></div><div class="cpart__nom">Vathelot SARL</div><div class="cpart__ville">Villey-Saint-Étienne (54)</div><div class="cpart__activite">Électricien</div></a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <h2 class="section__titre">Rejoindre le club</h2>
+    <p class="section__intro">Trois façons de faire partie de l'aventure, selon ce que vous cherchez.</p>
+    <div class="grille grille--3">
+      <div class="brique">
+        <h3>Jouer</h3>
+        <p>Du Baby Basket aux Seniors, en compétition départementale ou en loisir. Un essai gratuit est possible avant de s'engager.</p>
+        <p style="margin-top:14px"><a href="pages/contact.html" class="btn btn--or" style="padding:10px 18px;font-size:14px">Nous écrire</a></p>
+      </div>
+      <div class="brique">
+        <h3>Encadrer</h3>
+        <p>Coach, arbitre, officiel de table. Le club forme et accompagne. Aucune expérience préalable n'est nécessaire pour commencer.</p>
+        <p style="margin-top:14px"><a href="pages/contact.html" class="btn btn--ligne" style="padding:10px 18px;font-size:14px">Nous écrire</a></p>
+      </div>
+      <div class="brique">
+        <h3>Soutenir</h3>
+        <p>Sponsoring, mécénat ou taxe d'apprentissage. Votre entreprise gagne en visibilité, le club gagne en moyens.</p>
+        <p style="margin-top:14px"><a href="pages/partenaires.html" class="btn btn--ligne" style="padding:10px 18px;font-size:14px">Devenir partenaire</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <div class="grille grille--3">
+      <div class="brique chiffre"><div class="chiffre__n">135</div><div class="chiffre__l">Licenciés</div></div>
+      <div class="brique chiffre"><div class="chiffre__n">8</div><div class="chiffre__l">Équipes</div></div>
+      <div class="brique chiffre"><div class="chiffre__n">13</div><div class="chiffre__l">Entraîneurs formés</div></div>
+      <div class="brique chiffre"><div class="chiffre__n">5</div><div class="chiffre__l">Arbitres formés</div></div>
+      <div class="brique chiffre"><div class="chiffre__n">1972</div><div class="chiffre__l">Année de création</div></div>
+      <div class="brique chiffre"><div class="chiffre__n">20</div><div class="chiffre__l">Ans d'affiliation FFBB</div></div>
     </div>
   </div>
 </section>
